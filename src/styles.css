@@ -29,52 +29,55 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
-  --font-display: "Playfair Display", serif;
+  --color-bull: var(--bull);
+  --color-bear: var(--bear);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --font-display: "Fraunces", "Playfair Display", serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
 }
 
 :root {
-  --radius: 0.75rem;
+  --radius: 0.5rem;
 
-  /* Deep premium dark canvas */
-  --background: oklch(0.14 0.01 60);
-  --foreground: oklch(0.96 0.01 80);
+  /* Carbon canvas */
+  --background: oklch(0.14 0.006 250);
+  --foreground: oklch(0.96 0.008 90);
 
-  --card: oklch(0.18 0.012 65);
-  --card-foreground: oklch(0.96 0.01 80);
+  --surface: oklch(0.17 0.006 250);
+  --card: oklch(0.17 0.006 250);
+  --card-foreground: oklch(0.96 0.008 90);
 
-  --popover: oklch(0.18 0.012 65);
-  --popover-foreground: oklch(0.96 0.01 80);
+  --popover: oklch(0.18 0.006 250);
+  --popover-foreground: oklch(0.96 0.008 90);
 
-  /* Gold as primary */
-  --primary: oklch(0.82 0.13 85);
-  --primary-foreground: oklch(0.16 0.01 60);
+  /* Acid — the signal color */
+  --primary: oklch(0.88 0.19 128);
+  --primary-foreground: oklch(0.14 0.006 250);
 
-  --secondary: oklch(0.22 0.012 65);
-  --secondary-foreground: oklch(0.96 0.01 80);
+  --secondary: oklch(0.22 0.008 250);
+  --secondary-foreground: oklch(0.96 0.008 90);
 
-  --muted: oklch(0.22 0.012 65);
-  --muted-foreground: oklch(0.72 0.02 80);
+  --muted: oklch(0.22 0.008 250);
+  --muted-foreground: oklch(0.68 0.015 90);
 
-  --accent: oklch(0.26 0.02 70);
-  --accent-foreground: oklch(0.96 0.01 80);
+  --accent: oklch(0.24 0.01 250);
+  --accent-foreground: oklch(0.96 0.008 90);
 
   --destructive: oklch(0.62 0.22 27);
   --destructive-foreground: oklch(0.98 0 0);
 
-  --border: oklch(0.28 0.015 70 / 0.6);
-  --input: oklch(0.24 0.015 70);
-  --ring: oklch(0.82 0.13 85);
+  --border: oklch(0.28 0.008 250 / 0.55);
+  --line: oklch(0.28 0.008 250);
+  --input: oklch(0.24 0.008 250);
+  --ring: oklch(0.88 0.19 128);
 
-  --gold: oklch(0.82 0.13 85);
-  --gold-soft: oklch(0.72 0.11 82);
+  --bull: oklch(0.85 0.2 135);
+  --bear: oklch(0.68 0.22 22);
 
-  --gradient-gold: linear-gradient(135deg, oklch(0.88 0.12 90), oklch(0.68 0.14 75));
-  --gradient-radial-gold: radial-gradient(circle at 50% 0%, oklch(0.82 0.13 85 / 0.25), transparent 60%);
-  --shadow-gold: 0 20px 60px -20px oklch(0.82 0.13 85 / 0.35);
-  --shadow-elevated: 0 30px 80px -30px oklch(0 0 0 / 0.8);
+  --shadow-hard: 6px 6px 0 0 var(--foreground);
+  --shadow-acid: 0 20px 60px -20px oklch(0.88 0.19 128 / 0.4);
 }
 
 @layer base {
@@ -90,36 +93,64 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     background-image:
-      radial-gradient(circle at 20% -10%, oklch(0.82 0.13 85 / 0.08), transparent 40%),
-      radial-gradient(circle at 80% 10%, oklch(0.5 0.15 25 / 0.06), transparent 45%);
+      linear-gradient(to bottom, oklch(0.11 0.006 250) 0%, oklch(0.14 0.006 250) 30%),
+      radial-gradient(circle at 90% 0%, oklch(0.88 0.19 128 / 0.06), transparent 50%);
     background-attachment: fixed;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode: overlay;
+    opacity: 0.6;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
 }
 
-@utility text-gradient-gold {
-  background: var(--gradient-gold);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+@utility text-acid {
+  color: var(--primary);
 }
 
-@utility bg-gold-gradient {
-  background: var(--gradient-gold);
+@utility mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum" 1, "ss01" 1;
 }
 
-@utility grain {
-  position: relative;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image: radial-gradient(oklch(1 0 0 / 0.03) 1px, transparent 1px);
-    background-size: 3px 3px;
-    mix-blend-mode: overlay;
-  }
+@utility hairline {
+  border-color: var(--color-line);
+}
+
+@utility ticker-track {
+  animation: ticker-scroll 40s linear infinite;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes blink-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@utility caret {
+  animation: blink-caret 1s steps(1) infinite;
+}
+
+@keyframes marker-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
