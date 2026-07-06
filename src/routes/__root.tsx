@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
+import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -256,6 +257,7 @@ function RootComponent() {
         </main>
         <Footer />
       </div>
+      <Toaster theme="dark" position="top-center" richColors />
     </QueryClientProvider>
   );
 }
