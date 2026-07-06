@@ -78,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Learn to trade with 4kash. Live online classes, exclusive mentorship, and a proven strategy framework used by professional traders.",
       },
       { name: "author", content: "4kash" },
-      { property: "og:title", content: "4kash — Premium Trading Education" },
+      { property: "og:title", content: "4kash — Premium Trading Education & Mentorship" },
       {
         property: "og:description",
         content:
@@ -86,6 +86,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "4kash — Premium Trading Education & Mentorship" },
+      { name: "description", content: "Learn to trade with 4kash. Live online classes, exclusive mentorship, and a proven strategy framework used by professional traders." },
+      { property: "og:description", content: "Learn to trade with 4kash. Live online classes, exclusive mentorship, and a proven strategy framework used by professional traders." },
+      { name: "twitter:description", content: "Learn to trade with 4kash. Live online classes, exclusive mentorship, and a proven strategy framework used by professional traders." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d38acf1e-8a0b-4188-ad6a-21a64f06e47a/id-preview-ce26bfa2--25f6702f-593b-4aa7-87c1-32125c64e041.lovable.app-1783344149603.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d38acf1e-8a0b-4188-ad6a-21a64f06e47a/id-preview-ce26bfa2--25f6702f-593b-4aa7-87c1-32125c64e041.lovable.app-1783344149603.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
